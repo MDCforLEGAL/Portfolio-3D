@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630" role="img" aria-label="ReuXs — Software Developer and Creator">
+  <defs>
+    <radialGradient id="glow" cx="50%" cy="52%" r="62%">
+      <stop offset="0%" stop-color="#7f1d1d" stop-opacity="0.95" />
+      <stop offset="52%" stop-color="#450a0a" stop-opacity="0.9" />
+      <stop offset="100%" stop-color="#040203" stop-opacity="1" />
+    </radialGradient>
+    <linearGradient id="ink" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#f8fafc" />
+      <stop offset="62%" stop-color="#f8fafc" />
+      <stop offset="100%" stop-color="#dc2626" />
+    </linearGradient>
+    <linearGradient id="hair" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#f8fafc" stop-opacity="0" />
+      <stop offset="50%" stop-color="#f8fafc" stop-opacity="0.55" />
+      <stop offset="100%" stop-color="#f8fafc" stop-opacity="0" />
+    </linearGradient>
+  </defs>
+  <rect width="1200" height="630" fill="#040203" />
+  <rect width="1200" height="630" fill="url(#glow)" />
+  <g stroke="#dc2626" stroke-opacity="0.22" fill="none">
+    <ellipse cx="600" cy="330" rx="420" ry="240" />
+    <ellipse cx="600" cy="330" rx="300" ry="170" />
+  </g>
+  <text x="600" y="345" text-anchor="middle" font-family="Inter, Helvetica, Arial, sans-serif" font-size="168" font-weight="700" letter-spacing="26" fill="url(#ink)">ReuXs</text>
+  <text x="600" y="410" text-anchor="middle" font-family="'JetBrains Mono', monospace" font-size="20" letter-spacing="7" fill="#f8fafc" fill-opacity="0.62">SOFTWARE DEVELOPER &amp; CREATOR</text>
+  <line x1="380" y1="455" x2="820" y2="455" stroke="url(#hair)" />
+  <text x="600" y="500" text-anchor="middle" font-family="'JetBrains Mono', monospace" font-size="14" letter-spacing="6" fill="#dc2626" fill-opacity="0.85">SPATIAL PORTFOLIO · 01 / 04</text>
+</svg>
