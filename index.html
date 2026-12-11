@@ -28,6 +28,8 @@
 
   <link rel="stylesheet" href="css/base.css" />
   <link rel="stylesheet" href="css/spatial.css" />
+  <link rel="stylesheet" href="css/hud.css" />
+  <link rel="stylesheet" href="css/stages.css" />
 
   <script type="application/ld+json">
   {
@@ -78,13 +80,149 @@
   <a class="skip-link" href="#stage-intro">Skip to content</a>
   <div class="grain" aria-hidden="true"></div>
 
+  <header class="hud hud-top">
+    <nav class="hud-nav" aria-label="Spatial stages">
+      <a class="hud-link is-active" href="#stage-intro" data-stage-link="0"><span>INTRO</span></a>
+      <a class="hud-link" href="#stage-about" data-stage-link="1"><span>ABOUT</span></a>
+      <a class="hud-link" href="#stage-work" data-stage-link="2"><span>WORK</span></a>
+      <a class="hud-link" href="#stage-contact" data-stage-link="3"><span>CONTACT</span></a>
+    </nav>
+  </header>
+
   <main class="scene" id="scene">
-    <div class="world" id="world"></div>
+    <div class="world" id="world">
+
+      <!-- ============================== STAGE 01 · INTRO ============================== -->
+      <section class="stage stage-intro" id="stage-intro" aria-labelledby="intro-title">
+        <div class="intro">
+          <div class="portrait" aria-hidden="true">
+            <canvas id="portrait-canvas"></canvas>
+            <span class="portrait-scan"></span>
+          </div>
+
+          <p class="intro-kicker">Spatial Portfolio <span class="intro-kicker-sep">/</span> MMXXVI</p>
+
+          <h1 class="intro-title" id="intro-title" data-text="ReuXs">ReuXs</h1>
+
+          <p class="intro-subtitle">
+            Software Developer &amp; Creator
+            <span class="intro-subtitle-sep">—</span>
+            <span class="intro-caret">Coding...</span>
+          </p>
+
+          <div class="intro-actions">
+            <button class="glass-btn glass-btn-primary" type="button" data-go="2">
+              <span>Explore Work</span>
+              <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 10h13M11 4l6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" /></svg>
+            </button>
+            <button class="glass-btn" type="button" data-go="3">
+              <span>Contact</span>
+            </button>
+          </div>
+
+          <div class="intro-meta" aria-hidden="true">
+            <span class="intro-meta-line"></span>
+            <span>04 STAGES · ONE SPATIAL ROOM</span>
+            <span class="intro-meta-line"></span>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============================== STAGE 02 · ABOUT ============================== -->
+      <section class="stage stage-about" id="stage-about" aria-labelledby="about-heading">
+        <div class="about">
+          <header class="stage-head">
+            <p class="stage-eyebrow"><span>02</span> ABOUT <span class="stage-eyebrow-thin">/ PHILOSOPHY</span></p>
+            <div class="deck-meter" aria-hidden="true">
+              <span id="deck-index">01</span>
+              <span class="deck-meter-sep">·</span>
+              <span id="deck-value">00%</span>
+            </div>
+          </header>
+
+          <h2 class="sr-only" id="about-heading">About ReuXs — philosophy deck</h2>
+
+          <div class="deck" id="deck">
+            <article class="deck-slide" data-state="active" data-slide="0">
+              <p class="deck-num"><span>01</span><i></i>IDEAS INTO SYSTEMS</p>
+              <h3 class="deck-title">Building Ideas Into <em>Real-World</em> Software</h3>
+              <p class="deck-copy">From a blank document to systems people use every day. Architecture first, then the long, quiet work of making it hold.</p>
+              <div class="deck-badges">
+                <span class="badge"><i></i>01 · Living Architecture</span>
+                <span class="badge"><i></i>01 · Shipped Systems</span>
+              </div>
+            </article>
+
+            <article class="deck-slide" data-state="next" data-slide="1">
+              <p class="deck-num"><span>02</span><i></i>FIRST PRINCIPLES</p>
+              <h3 class="deck-title">Thinking <em>Beyond</em> The Obvious</h3>
+              <p class="deck-copy">Strip the problem to its parts. Question the default. Rebuild it in a way that is simpler, faster and easier to reason about.</p>
+              <div class="deck-badges">
+                <span class="badge"><i></i>02 · First Principles</span>
+                <span class="badge"><i></i>02 · Clean Execution</span>
+              </div>
+            </article>
+
+            <article class="deck-slide" data-state="next" data-slide="2">
+              <p class="deck-num"><span>03</span><i></i>CRAFT</p>
+              <h3 class="deck-title">Obsessed With <em>The Details</em> That Matter</h3>
+              <p class="deck-copy">Latency, motion, contrast, edge cases. The parts nobody asks for are the parts that make software feel effortless.</p>
+              <div class="deck-badges">
+                <span class="badge"><i></i>03 · Sub-Millisecond Craft</span>
+                <span class="badge"><i></i>03 · Zero Bloat</span>
+              </div>
+            </article>
+
+            <article class="deck-slide" data-state="next" data-slide="3">
+              <p class="deck-num"><span>04</span><i></i>BUILDING</p>
+              <h3 class="deck-title">A Self-Driven <em>Creator</em> &amp; Builder</h3>
+              <p class="deck-copy">No waiting for a brief. Ideas ship as products. Each build adds a new stack, a new instinct, a sharper eye.</p>
+              <div class="deck-badges">
+                <span class="badge"><i></i>04 · Continuous Mastery</span>
+                <span class="badge"><i></i>04 · Multi-Stack Craft</span>
+              </div>
+            </article>
+          </div>
+
+          <div class="deck-rail">
+            <div class="deck-dots" role="tablist" aria-label="Philosophy slides">
+              <button class="deck-dot is-active" type="button" role="tab" aria-selected="true" aria-label="Slide 1" data-slide-go="0"></button>
+              <button class="deck-dot" type="button" role="tab" aria-selected="false" aria-label="Slide 2" data-slide-go="1"></button>
+              <button class="deck-dot" type="button" role="tab" aria-selected="false" aria-label="Slide 3" data-slide-go="2"></button>
+              <button class="deck-dot" type="button" role="tab" aria-selected="false" aria-label="Slide 4" data-slide-go="3"></button>
+            </div>
+            <div class="deck-arrows">
+              <button class="deck-arrow" type="button" data-deck-dir="-1" aria-label="Previous philosophy slide">
+                <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M17 10H4M9 4L3 10l6 6" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" /></svg>
+              </button>
+              <button class="deck-arrow" type="button" data-deck-dir="1" aria-label="Next philosophy slide">
+                <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 10h13M11 4l6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" /></svg>
+              </button>
+            </div>
+          </div>
+          <p class="deck-hint">DRAG OR SCROLL TO MOVE THROUGH THE DECK</p>
+          <p class="sr-only" id="deck-live" aria-live="polite">Slide 1 of 4</p>
+        </div>
+      </section>
+
+    </div>
   </main>
+
+  <div class="hud hud-bottom">
+    <div class="hud-bar">
+      <span class="hud-prompt"><i class="hud-pulse" aria-hidden="true"></i>SCROLL OR DRAG TO EXPLORE</span>
+      <span class="hud-divider" aria-hidden="true"></span>
+      <span class="hud-progress" aria-live="polite"><span id="hud-stage">01</span><span class="hud-progress-total"> / 04</span></span>
+      <span class="hud-track" aria-hidden="true"><i id="hud-track-fill"></i></span>
+    </div>
+  </div>
 
   <script src="js/app.js" defer></script>
   <script src="js/engine.js" defer></script>
   <script src="js/camera.js" defer></script>
+  <script src="js/hud.js" defer></script>
+  <script src="js/deck.js" defer></script>
+  <script src="js/portrait.js" defer></script>
 
   <noscript>
     <div class="noscript">

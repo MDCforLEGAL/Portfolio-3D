@@ -1,0 +1,244 @@
+/* ==========================================================================
+   ReuXs — fixed spatial HUD
+   ========================================================================== */
+
+.hud {
+  position: fixed;
+  left: 0;
+  right: 0;
+  z-index: 24;
+  display: flex;
+  justify-content: center;
+  padding: 0 clamp(14px, 3vw, 32px);
+  pointer-events: none;
+}
+
+.hud-top {
+  top: var(--hud-top);
+}
+
+.hud-bottom {
+  bottom: var(--hud-bottom);
+}
+
+/* ------------------------------------------------------------ glass shell -- */
+
+.hud-nav,
+.hud-bar {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  padding: 6px;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  background: rgba(12, 6, 8, 0.42);
+  backdrop-filter: blur(18px) saturate(150%);
+  -webkit-backdrop-filter: blur(18px) saturate(150%);
+  box-shadow:
+    0 18px 48px rgba(0, 0, 0, 0.55),
+    inset 0 1px 0 rgba(255, 255, 255, 0.28),
+    inset 0 -1px 0 rgba(255, 255, 255, 0.06);
+  pointer-events: auto;
+  animation: hudIn 1.1s var(--ease) both;
+}
+
+.hud-nav::before,
+.hud-bar::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  background: linear-gradient(100deg, transparent 18%, rgba(255, 255, 255, 0.07) 45%, transparent 70%);
+}
+
+@keyframes hudIn {
+  from {
+    opacity: 0;
+    transform: translateY(-14px);
+  }
+}
+
+.hud-bottom .hud-bar {
+  animation-delay: 0.15s;
+  animation-name: hudInUp;
+}
+
+@keyframes hudInUp {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+}
+
+/* ------------------------------------------------------------------- nav -- */
+
+.hud-nav {
+  gap: 2px;
+}
+
+.hud-link {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 10px 20px;
+  border-radius: 999px;
+  font-family: var(--font-mono);
+  font-size: 10px;
+  font-weight: 500;
+  letter-spacing: 0.24em;
+  color: var(--silver-dim);
+  transition: color 0.35s var(--ease), background-color 0.35s var(--ease), box-shadow 0.35s var(--ease);
+}
+
+.hud-link span {
+  position: relative;
+  z-index: 1;
+}
+
+.hud-link::after {
+  content: "";
+  position: absolute;
+  bottom: 6px;
+  left: 50%;
+  width: 3px;
+  height: 3px;
+  border-radius: 50%;
+  background: var(--crimson);
+  transform: translate(-50%, 4px) scale(0);
+  transition: transform 0.4s var(--ease), opacity 0.4s var(--ease);
+  opacity: 0;
+  box-shadow: 0 0 8px rgba(220, 38, 38, 0.9);
+}
+
+.hud-link:hover {
+  color: var(--silver);
+  background: rgba(255, 255, 255, 0.05);
+}
+
+.hud-link.is-active {
+  color: var(--silver);
+  background: rgba(220, 38, 38, 0.16);
+  box-shadow:
+    inset 0 0 0 1px rgba(220, 38, 38, 0.42),
+    0 0 24px rgba(220, 38, 38, 0.22);
+  text-shadow: 0 0 14px rgba(220, 38, 38, 0.65);
+}
+
+.hud-link.is-active::after {
+  opacity: 1;
+  transform: translate(-50%, 0) scale(1);
+}
+
+/* ------------------------------------------------------------------ bar -- */
+
+.hud-bar {
+  gap: 14px;
+  padding: 11px 20px 11px 18px;
+  font-family: var(--font-mono);
+  font-size: 10px;
+  letter-spacing: 0.2em;
+  color: var(--silver-dim);
+}
+
+.hud-prompt {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  white-space: nowrap;
+}
+
+.hud-pulse {
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: var(--crimson);
+  box-shadow: 0 0 0 0 rgba(220, 38, 38, 0.6);
+  animation: pulse 2.6s var(--ease-soft) infinite;
+}
+
+@keyframes pulse {
+  0% {
+    box-shadow: 0 0 0 0 rgba(220, 38, 38, 0.55);
+  }
+  70% {
+    box-shadow: 0 0 0 7px rgba(220, 38, 38, 0);
+  }
+  100% {
+    box-shadow: 0 0 0 0 rgba(220, 38, 38, 0);
+  }
+}
+
+.hud-divider {
+  width: 1px;
+  height: 12px;
+  background: rgba(255, 255, 255, 0.14);
+}
+
+.hud-progress {
+  color: var(--silver);
+  letter-spacing: 0.16em;
+  white-space: nowrap;
+}
+
+.hud-progress-total {
+  color: var(--silver-faint);
+}
+
+.hud-track {
+  position: relative;
+  display: block;
+  width: 68px;
+  height: 2px;
+  overflow: hidden;
+  border-radius: 2px;
+  background: rgba(255, 255, 255, 0.1);
+}
+
+.hud-track i {
+  position: absolute;
+  inset: 0;
+  transform-origin: left center;
+  transform: scaleX(0.25);
+  background: linear-gradient(90deg, var(--blood), var(--crimson));
+  box-shadow: 0 0 10px rgba(220, 38, 38, 0.7);
+  transition: transform 0.9s var(--ease);
+}
+
+@media (max-width: 720px) {
+  .hud-link {
+    padding: 9px 12px;
+    letter-spacing: 0.16em;
+    font-size: 9px;
+  }
+
+  .hud-bar {
+    gap: 10px;
+    padding: 10px 14px;
+    font-size: 9px;
+    letter-spacing: 0.12em;
+  }
+
+  .hud-track {
+    width: 40px;
+  }
+}
+
+@media (max-width: 430px) {
+  .hud-prompt {
+    font-size: 0;
+    gap: 0;
+  }
+
+  .hud-prompt::after {
+    content: "EXPLORE";
+    font-size: 9px;
+    letter-spacing: 0.16em;
+  }
+
+  .hud-prompt .hud-pulse {
+    display: none;
+  }
+}

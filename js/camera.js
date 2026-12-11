@@ -67,7 +67,7 @@
     last = now;
 
     var target = app.stage * DEPTH;
-    var ease = 1 - Math.exp(-dt * (reduceMotion ? 14 : 4.8));
+    var ease = 1 - Math.exp(-dt * (reduceMotion ? 16 : 6.2));
     camZ += (target - camZ) * ease;
 
     if (!dragging) {
