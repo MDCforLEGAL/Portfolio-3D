@@ -1,0 +1,333 @@
+/* ==========================================================================
+   ReuXs — Stage 04 CONTACT: glass terminal and orbital social capsules
+   ========================================================================== */
+
+.stage-contact {
+  text-align: center;
+}
+
+.contact {
+  position: relative;
+  width: min(1120px, 100%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: clamp(18px, 3vh, 30px);
+}
+
+.contact-head {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+}
+
+.contact-eyebrow {
+  justify-content: center;
+}
+
+.contact-orbit {
+  position: relative;
+  width: min(880px, 100%);
+  min-height: clamp(360px, 52vh, 470px);
+  display: grid;
+  place-items: center;
+}
+
+.contact-ring {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: min(640px, 80vw);
+  aspect-ratio: 1;
+  transform: translate(-50%, -50%);
+  border-radius: 50%;
+  border: 1px solid rgba(220, 38, 38, 0.12);
+  box-shadow:
+    inset 0 0 120px rgba(127, 29, 29, 0.16),
+    0 0 90px rgba(127, 29, 29, 0.12);
+  pointer-events: none;
+}
+
+.contact-ring::before,
+.contact-ring::after {
+  content: "";
+  position: absolute;
+  inset: 14%;
+  border-radius: 50%;
+  border: 1px dashed rgba(248, 250, 252, 0.06);
+}
+
+.contact-ring::after {
+  inset: 30%;
+  border-style: solid;
+  border-color: rgba(220, 38, 38, 0.08);
+}
+
+.contact-card {
+  position: relative;
+  z-index: 2;
+  width: min(400px, 88vw);
+  min-height: 360px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 0 0 22px;
+  text-align: left;
+  background:
+    radial-gradient(120% 90% at 12% 0%, rgba(255, 255, 255, 0.1), transparent 52%),
+    radial-gradient(120% 80% at 92% 108%, rgba(127, 29, 29, 0.4), transparent 72%),
+    linear-gradient(180deg, rgba(9, 5, 7, 0.55), rgba(5, 3, 4, 0.8));
+}
+
+.contact-card:hover {
+  transform: none;
+}
+
+.terminal-bar {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  width: 100%;
+  padding: 14px 18px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.09);
+  font-family: var(--font-mono);
+  font-size: 8.5px;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: rgba(248, 250, 252, 0.32);
+}
+
+.terminal-bar i {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: rgba(248, 250, 252, 0.16);
+}
+
+.terminal-bar i:first-child {
+  background: rgba(220, 38, 38, 0.75);
+  box-shadow: 0 0 8px rgba(220, 38, 38, 0.6);
+}
+
+.terminal-bar span {
+  margin-left: auto;
+}
+
+.terminal-line {
+  padding: 0 24px;
+  font-family: var(--font-mono);
+  font-size: 9.5px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--silver-faint);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.terminal-line .t-prompt {
+  color: var(--crimson);
+}
+
+.contact-card h2 {
+  padding: 0 24px;
+  margin-top: 4px;
+  font-size: clamp(26px, 2.6vw, 32px);
+  font-weight: 600;
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+  color: var(--silver);
+}
+
+.contact-card h2 em {
+  display: block;
+  font-style: italic;
+  font-weight: 400;
+  color: var(--crimson);
+  text-shadow: 0 0 28px rgba(220, 38, 38, 0.32);
+}
+
+.contact-card p.contact-copy {
+  padding: 0 24px;
+  font-size: 12.5px;
+  line-height: 1.7;
+  color: var(--silver-dim);
+}
+
+.contact-card .glass-btn {
+  margin: 8px 24px 0;
+  min-width: 0;
+  padding: 12px 20px;
+}
+
+.terminal-foot {
+  width: 100%;
+  margin-top: auto;
+  padding: 14px 24px 0;
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+  font-family: var(--font-mono);
+  font-size: 8px;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: rgba(248, 250, 252, 0.3);
+  display: flex;
+  justify-content: space-between;
+}
+
+.terminal-foot span {
+  color: var(--crimson);
+  text-shadow: 0 0 12px rgba(220, 38, 38, 0.5);
+}
+
+/* -------------------------------------------------------------- socials -- */
+
+.social-capsule {
+  position: absolute;
+  z-index: 3;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 12px 18px;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  background: rgba(255, 255, 255, 0.055);
+  backdrop-filter: blur(14px) saturate(150%);
+  -webkit-backdrop-filter: blur(14px) saturate(150%);
+  box-shadow:
+    0 14px 34px rgba(0, 0, 0, 0.5),
+    inset 0 1px 0 rgba(255, 255, 255, 0.35);
+  font-family: var(--font-mono);
+  font-size: 9px;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--silver-dim);
+  transition: color 0.35s var(--ease), border-color 0.35s var(--ease), box-shadow 0.35s var(--ease), background-color 0.35s var(--ease);
+  animation: capsuleFloat 7s var(--ease-soft) infinite;
+}
+
+.social-capsule svg {
+  width: 16px;
+  height: 16px;
+  flex: 0 0 auto;
+}
+
+.social-capsule:hover {
+  color: var(--silver);
+  border-color: rgba(220, 38, 38, 0.65);
+  background: rgba(127, 29, 29, 0.26);
+  box-shadow:
+    0 18px 40px rgba(153, 27, 27, 0.38),
+    inset 0 1px 0 rgba(255, 255, 255, 0.5);
+}
+
+.social-github {
+  top: 8%;
+  left: 4%;
+}
+
+.social-instagram {
+  top: 26%;
+  right: 0;
+  animation-delay: -2.4s;
+}
+
+.social-youtube {
+  bottom: 8%;
+  left: 12%;
+  animation-delay: -4.6s;
+}
+
+@keyframes capsuleFloat {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0) rotate(-0.4deg);
+  }
+  50% {
+    transform: translate3d(0, -12px, 0) rotate(0.4deg);
+  }
+}
+
+.contact-foot {
+  font-family: var(--font-mono);
+  font-size: 8px;
+  letter-spacing: 0.26em;
+  text-transform: uppercase;
+  color: rgba(248, 250, 252, 0.26);
+}
+
+@media (max-width: 900px) {
+  .contact-orbit {
+    min-height: 440px;
+  }
+
+  .contact-ring {
+    width: min(520px, 92vw);
+  }
+
+  .social-github {
+    top: 0;
+    left: 0;
+  }
+
+  .social-instagram {
+    top: 14%;
+    right: 0;
+  }
+
+  .social-youtube {
+    bottom: 0;
+    left: 6%;
+  }
+
+  .social-capsule {
+    padding: 10px 14px;
+    font-size: 8px;
+  }
+}
+
+@media (max-width: 560px) {
+  .contact {
+    gap: 14px;
+  }
+
+  .contact-orbit {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 8px;
+    width: 100%;
+    min-height: 0;
+    padding-top: 4px;
+  }
+
+  .contact-ring {
+    display: none;
+  }
+
+  .contact-card {
+    grid-column: 1 / -1;
+    order: -1;
+    width: 100%;
+  }
+
+  .social-capsule {
+    position: static;
+    width: 100%;
+    animation: none;
+    justify-content: center;
+    gap: 7px;
+    padding: 11px 8px;
+    font-size: 8px;
+    letter-spacing: 0.12em;
+  }
+
+  .social-capsule svg {
+    width: 14px;
+    height: 14px;
+  }
+
+  .contact-foot {
+    display: none;
+  }
+}

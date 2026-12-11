@@ -24,11 +24,11 @@
   position: absolute;
   left: 50%;
   top: 47%;
-  width: min(760px, 92vw);
+  width: min(620px, 90vw);
   aspect-ratio: 4 / 3;
   transform: translate(-50%, -50%) translateZ(-40px);
   pointer-events: none;
-  opacity: 0.62;
+  opacity: 0.7;
   -webkit-mask-image: radial-gradient(58% 60% at 50% 46%, #000 32%, rgba(0, 0, 0, 0.55) 62%, transparent 82%);
   mask-image: radial-gradient(58% 60% at 50% 46%, #000 32%, rgba(0, 0, 0, 0.55) 62%, transparent 82%);
 }
@@ -570,7 +570,7 @@
   }
 
   .deck {
-    min-height: clamp(260px, 36vh, 330px);
+    min-height: clamp(240px, 34vh, 300px);
   }
 
   .deck-copy {
@@ -601,7 +601,7 @@
   }
 
   .deck {
-    min-height: 330px;
+    min-height: 250px;
   }
 
   .deck-copy {

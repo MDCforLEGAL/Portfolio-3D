@@ -1,0 +1,348 @@
+/* ==========================================================================
+   ReuXs — final responsive polish
+   ========================================================================== */
+
+.orbit {
+  --radius: 560px;
+}
+
+.orbit-stage {
+  transform: translateZ(calc(var(--radius) * -1));
+}
+
+.project-card {
+  transform:
+    rotateY(var(--angle, 0deg))
+    translateZ(var(--radius))
+    rotateY(calc(var(--angle, 0deg) * -1))
+    translateY(var(--lift, 0px))
+    scale(var(--scale, 1));
+}
+
+@media (max-width: 1240px) {
+  .orbit {
+    --radius: 480px;
+  }
+
+  .orbit::before {
+    width: min(480px, 50vw);
+    height: min(480px, 50vw);
+  }
+}
+
+@media (max-width: 1024px) {
+  .portrait {
+    width: min(660px, 100vw);
+    opacity: 0.42;
+  }
+
+  .orbit {
+    --radius: 400px;
+    perspective: 1300px;
+  }
+
+  .work {
+    max-height: none;
+  }
+
+  .social-github {
+    left: 0;
+  }
+
+  .social-youtube {
+    left: 4%;
+  }
+}
+
+@media (max-width: 860px) {
+  .stage {
+    padding:
+      calc(var(--hud-top) + 62px)
+      clamp(18px, 5vw, 40px)
+      calc(var(--hud-bottom) + 60px);
+  }
+
+  .work-head {
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+
+  .stage-eyebrow {
+    letter-spacing: 0.22em;
+  }
+
+  .orbit {
+    --radius: 320px;
+    perspective: 1100px;
+  }
+
+  .orbit::before {
+    display: none;
+  }
+
+  .orbit-floor {
+    display: none;
+  }
+
+  .project-card {
+    left: -116px;
+    top: -158px;
+    width: 232px;
+    min-height: 316px;
+  }
+
+  .project-inner {
+    min-height: 316px;
+    padding: 18px 18px 16px;
+  }
+
+  .project-title {
+    font-size: 21px;
+  }
+
+  .project-copy {
+    font-size: 10.5px;
+    line-height: 1.6;
+  }
+
+  .work-hint {
+    display: none;
+  }
+
+  .index-list button {
+    grid-template-columns: 34px minmax(0, 1fr);
+  }
+
+  .index-list em {
+    display: none;
+  }
+
+  .inspect-card {
+    min-height: 0;
+    padding: 26px 24px 24px;
+  }
+}
+
+@media (max-width: 720px) {
+  .intro-title {
+    font-size: clamp(56px, 21vw, 118px);
+    letter-spacing: 0.08em;
+  }
+
+  .intro-subtitle {
+    letter-spacing: 0.18em;
+    font-size: 9.5px;
+  }
+
+  .deck {
+    margin-top: 16px;
+  }
+
+  .deck-title {
+    font-size: clamp(27px, 7.4vw, 40px);
+    max-width: 16ch;
+  }
+
+  .deck-badges {
+    gap: 7px;
+  }
+
+  .badge {
+    font-size: 8px;
+    letter-spacing: 0.14em;
+    padding: 8px 11px;
+  }
+
+  .stage-head {
+    align-items: flex-end;
+  }
+
+  .work-counter {
+    font-size: 10px;
+  }
+
+  .work-index-toggle {
+    padding: 8px 12px;
+    font-size: 8px;
+  }
+
+  .work-tools {
+    gap: 10px;
+  }
+
+  .work-pill {
+    width: 32px;
+    height: 27px;
+  }
+
+  .orbit {
+    --radius: 280px;
+    perspective: 980px;
+  }
+
+  .project-card {
+    left: -108px;
+    top: -150px;
+    width: 216px;
+    min-height: 300px;
+  }
+
+  .project-inner {
+    min-height: 300px;
+  }
+
+  .project-title {
+    font-size: 20px;
+  }
+
+  .index-drawer {
+    padding: 22px 18px;
+  }
+
+  .index-list strong {
+    font-size: 20px;
+  }
+
+  .inspect {
+    padding-top: 86px;
+    align-items: flex-start;
+    overflow-y: auto;
+  }
+
+  .inspect-card {
+    width: 100%;
+    margin-bottom: 24px;
+  }
+
+  .inspect-actions {
+    flex-wrap: wrap;
+  }
+}
+
+@media (max-width: 560px) {
+  .intro-actions {
+    gap: 10px;
+    margin-top: 22px;
+  }
+
+  .glass-btn {
+    min-width: 132px;
+    padding: 12px 18px;
+    font-size: 9px;
+  }
+
+  .intro-kicker {
+    font-size: 8px;
+    letter-spacing: 0.26em;
+  }
+
+  .deck-meter {
+    font-size: 16px;
+  }
+
+  #deck-value {
+    font-size: 11px;
+  }
+
+  .deck-slide {
+    gap: 10px;
+  }
+
+  .deck-title {
+    max-width: 15ch;
+  }
+
+  .deck-rail {
+    margin-top: 12px;
+  }
+
+  .deck-dot {
+    width: 24px;
+  }
+
+  .work {
+    height: 100%;
+  }
+
+  .orbit {
+    --radius: 240px;
+    perspective: 900px;
+  }
+
+  .project-card {
+    left: -104px;
+    top: -146px;
+    width: 208px;
+    min-height: 292px;
+  }
+
+  .project-inner {
+    min-height: 292px;
+    padding: 16px;
+    gap: 9px;
+  }
+
+  .project-copy {
+    font-size: 10px;
+  }
+
+  .work-pills {
+    gap: 6px;
+  }
+
+  .work-pill {
+    width: 30px;
+  }
+
+  .contact-card {
+    padding-bottom: 18px;
+  }
+
+  .contact-card h2 {
+    font-size: 24px;
+  }
+
+  .contact-foot {
+    font-size: 7px;
+    letter-spacing: 0.14em;
+  }
+
+  .inspect-title {
+    font-size: 32px;
+  }
+
+  .inspect-meta {
+    gap: 16px;
+    flex-wrap: wrap;
+  }
+}
+
+@media (max-height: 720px) and (min-width: 721px) {
+  .project-card {
+    --radius: 420px;
+  }
+
+  .orbit {
+    --radius: 420px;
+  }
+
+  .deck-copy {
+    display: none;
+  }
+
+  .deck {
+    min-height: 250px;
+  }
+
+  .intro-title {
+    font-size: clamp(56px, 12vw, 150px);
+  }
+
+  .intro-meta {
+    display: none;
+  }
+
+  .contact-orbit {
+    min-height: 340px;
+  }
+}

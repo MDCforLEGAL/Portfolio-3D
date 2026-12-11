@@ -80,7 +80,7 @@
         var n = hash(x, y);
         var level = inside * (0.42 + 0.58 * n);
 
-        if (level < 0.3) continue;
+        if (level < 0.18) continue;
 
         var charIndex = Math.min(DENSITY.length - 1, Math.floor(level * DENSITY.length));
         var char = DENSITY[charIndex];
@@ -95,11 +95,11 @@
 
         if (digit) {
           char = n > 0.89 ? '1' : '0';
-          ctx.fillStyle = 'rgba(248, 250, 252, ' + (0.1 + level * 0.22).toFixed(3) + ')';
+          ctx.fillStyle = 'rgba(248, 250, 252, ' + (0.16 + level * 0.3).toFixed(3) + ')';
         } else if (edge) {
-          ctx.fillStyle = 'rgba(220, 38, 38, ' + (0.12 + level * 0.5).toFixed(3) + ')';
+          ctx.fillStyle = 'rgba(220, 38, 38, ' + (0.2 + level * 0.55).toFixed(3) + ')';
         } else {
-          ctx.fillStyle = 'rgba(203, 213, 225, ' + (0.05 + level * 0.2).toFixed(3) + ')';
+          ctx.fillStyle = 'rgba(203, 213, 225, ' + (0.08 + level * 0.24).toFixed(3) + ')';
         }
 
         ctx.fillText(char, cx - cellW * 0.5, cy);

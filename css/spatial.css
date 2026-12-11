@@ -44,6 +44,17 @@
   transform-style: preserve-3d;
   will-change: transform;
   transform-origin: 50% 50%;
+  /* The world plane sits on top of its children for hit-testing in Chrome.
+     Let events fall through to the active stage instead. */
+  pointer-events: none;
+}
+
+.stage {
+  pointer-events: none;
+}
+
+.stage[data-active="true"] {
+  pointer-events: auto;
 }
 
 .stage {

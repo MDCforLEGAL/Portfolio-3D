@@ -22,7 +22,10 @@
   var STAGE = 1;
   var active = 0;
   var shownPct = 0;
-  var targetPct = 0;
+  var pctFrom = 0;
+  var pctTo = 0;
+  var pctAt = 0;
+  var PCT_MS = 800;
 
   var wheelLock = 0;
   var dragAcc = 0;
@@ -47,7 +50,10 @@
 
     if (indexEl) indexEl.textContent = pad(active + 1);
     if (liveEl) liveEl.textContent = 'Slide ' + (active + 1) + ' of ' + slides.length + '. ' + slides[active].querySelector('.deck-title').textContent.trim();
-    targetPct = (active / (slides.length - 1)) * 100;
+
+    pctFrom = shownPct;
+    pctTo = (active / (slides.length - 1)) * 100;
+    pctAt = performance.now();
   }
 
   function goTo(next) {
@@ -62,10 +68,11 @@
     return goTo(active + direction);
   }
 
-  function tick() {
+  function tick(now) {
     window.requestAnimationFrame(tick);
-    shownPct += (targetPct - shownPct) * 0.16;
-    if (Math.abs(targetPct - shownPct) < 0.05) shownPct = targetPct;
+    var t = Math.min(1, (now - pctAt) / PCT_MS);
+    var eased = 1 - Math.pow(1 - t, 3);
+    shownPct = pctFrom + (pctTo - pctFrom) * eased;
     if (valueEl) valueEl.textContent = pad(Math.round(shownPct)) + '%';
   }
 
@@ -146,5 +153,8 @@
   });
 
   render();
-  window.requestAnimationFrame(tick);
+  window.requestAnimationFrame(function (now) {
+    pctAt = now;
+    tick(now);
+  });
 })();
